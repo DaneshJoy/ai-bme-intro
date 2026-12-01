@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "ai-bme-intro",
   "title": {
-    "fa": "مقدمه هوش مصنوعی در مهندسی پزشکی",
-    "en": "Introduction to AI in Biomedical Engineering"
+    "fa": "مقدمه هوش مصنوعی و کاربرد آن در مهندسی پزشکی",
+    "en": "Introduction to AI and Its Application in Biomedical Engineering"
   },
   "summary": {
     "fa": "خلاصه دوره — تکمیل شود",
@@ -14,5 +14,36 @@
   ],
   "status": "published",
   "defaultLocale": "fa",
-  "lessons": []
+  "lessons": [
+    {
+      "id": "01-introduction",
+      "title": {
+        "fa": "مقدمهٔ هوش مصنوعی در مهندسی پزشکی",
+        "en": "Introduction to AI in Biomedical Engineering"
+      },
+      "summary": {
+        "fa": "تعریف هوش مصنوعی، جایگاه آن در مهندسی پزشکی و نقشهٔ کلی دوره.",
+        "en": "Defining AI, its place in biomedical engineering, and the course roadmap."
+      },
+      "file": "lessons/01-introduction.md",
+      "format": "markdown"
+    },
+    {
+      "id": "02-pattern-recognition",
+      "title": {
+        "fa": "شناسایی الگو: نگاه اولیه",
+        "en": "Pattern Recognition: A First Look"
+      },
+      "summary": {
+        "fa": "مرور معرفی مرحله‌های یک سامانهٔ تشخیص الگو: داده، ویژگی، طبقه‌بندی و ارزیابی.",
+        "en": "An introductory look at the stages of a pattern recognition system."
+      },
+      "file": "lessons/02-pattern-recognition.md",
+      "format": "markdown"
+    }
+  ],
+  "tags": [
+    "هوش مصنوعی",
+    "مهندسی پزشکی"
+  ]
 }

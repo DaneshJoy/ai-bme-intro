@@ -11,12 +11,12 @@ Base Path: `/courses/ai-bme-intro/` — مرکز: `shahed`
 ## کارت جلسه (پروتوتایپ)
 
 - `course.json` → `lessons[]`: `id` پایدار، `title` دوزبانه، `file` با قاعدهٔ `lessons/*.md`، `format: "markdown"` و `summary` دوزبانهٔ اختیاری (توضیح کارت).
-- صفحهٔ پروتوتایپ جلسه‌ها را کارت شماره‌دار flat-paper دقیقاً طبق نمونهٔ `session-card-flat.html` و راهنمای استایل §۵ نشان می‌دهد: برگ `.card` با radius 15px و min-height 300px، بافت نویز، خط تأکید 3px، نوار 40px در بالا-راست با دو فیلت مقعر، سایهٔ curl و hover؛ لیست خالی همان empty state را نگه می‌دارد.
+- صفحهٔ پروتوتایپ جلسه‌ها را کارت شماره‌دار flat-paper دقیقاً طبق نمونهٔ `session-card-flat.html` و راهنمای استایل §۵ نشان می‌دهد: برگ `.card` با radius 15px و min-height 240px، بافت نویز، خط تأکید 3px، نوار 40px در بالا-راست با دو فیلت مقعر، سایهٔ curl و hover؛ لیست خالی همان empty state را نگه می‌دارد.
 - فقط شمارهٔ جلسه (ارقام فارسی) داخل نوار دیده می‌شود؛ واژهٔ «جلسه» فقط در `aria-label` است.
-- کل کارت جلسه لینک نیست؛ رندر و ناوبری جلسه در Stage 2 با کامپایلر انجام می‌شود.
+- کارت جلسه با `file` یک لینک است و به صفحهٔ ساخته‌شدهٔ همان جلسه (`lessons/*.html`) می‌رود؛ بدون `file` کارت بدون لینک می‌ماند.
 - Accent کارت جلسه فقط از متغیر محلی `--session-accent` در `assets/course.css` همین مخزن می‌آید؛ هر دوره رنگ خودش را ست می‌کند و از `centers.json` استنتاج یا کپی نمی‌شود.
 - فیلد اختیاری `tags[]` در `course.json` برچسب‌های pill کارت دوره در پورتال را می‌سازد؛ محتوای قابل ویرایش است و در جستجو هم شرکت می‌کند.
-- سیاست دادهٔ نمونه: دو جلسهٔ نمونهٔ Markdown در `lessons/` برای پیش‌نمایش کارت‌ها هست؛ در خود فایل به‌وضوح «نمونه» علامت‌گذاری شده و محتوای واقعی نیست.
+- سیاست دادهٔ نمونه: جلسهٔ نمونه در این مخزن نیست؛ اگر اضافه شود باید در خود فایل به‌وضوح «نمونه» علامت‌گذاری شود و محتوای واقعی تلقی نشود.
 
 ## CSS و JavaScript
 
@@ -35,9 +35,18 @@ Base Path: `/courses/ai-bme-intro/` — مرکز: `shahed`
 - بازنویسی یا حذف محتوای آموزشی بدون درخواست کاربر.
 - Hardcode نام یا ID مرکز.
 
+## ساخت و پیش‌نمایش
+
+- نصب: `npm ci` (نسخه‌ها در `package.json` exact و در `package-lock.json` قفل‌اند).
+- اجرا: `npm run dev` / `npm run build` / `npm run preview`.
+- منبع Markdown در `docs/lessons/`، راهنمای کد در `docs/code/README.md`، Assetهای خام (کد پایتون، نوت‌بوک و آزمایشگاه) در `docs/public/` که در خروجی Build زیر `/code/` و `/labs/` سرو می‌شوند.
+- URL جلسات: `/courses/ai-bme-intro/lessons/<file>.html` (با `cleanUrls: false`)؛ آزمایشگاه: `/courses/ai-bme-intro/labs/search_lab.html`.
+- فرمول با KaTeX، نمودار با `Mermaid`، کد با Shiki؛ RTL با `dir: 'rtl'` و `postcss-rtlcss`.
+- `search_lab.html` یک HTML کامل مستقل است (نه Fragment جلسه)؛ در `course.json` زیر `labs[]` ثبت می‌شود و Sanitizer روی آن اجرا نمی‌شود.
+
 ## وضعیت
 
-Scaffold. `course.json` با `status: "published"` و دو جلسهٔ نمونهٔ ثبت‌شده است. صفحهٔ فرود موقت (Stage 1a) در ریشهٔ مخزن است؛ محتوا، Build و Theme در Stage 1/2.
+محتوا وارد شده: ده جلسهٔ واقعی Markdown، راهنمای کد، شش فایل پایتون، سه نوت‌بوک و یک آزمایشگاه HTML. Build ویترپرس با Base Path `/courses/ai-bme-intro/` فعال است. صفحهٔ فرود موقت `index.html` هنوز سر جایش است و بعداً با خروجی Build جایگزین می‌شود.
 
 ## Prototype صفحه دوره
 

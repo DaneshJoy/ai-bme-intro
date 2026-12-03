@@ -6,8 +6,8 @@
     "en": "Introduction to AI and Its Application in Biomedical Engineering"
   },
   "summary": {
-    "fa": "خلاصه دوره — تکمیل شود",
-    "en": "Course summary — to be completed"
+    "fa": "آشنایی با مفاهیم بنیادین هوش مصنوعی و کاربرد آن در مهندسی پزشکی؛ از عامل‌های هوشمند و داده‌های سلامت تا الگوریتم‌های جست‌وجو و پیاده‌سازی پایتون.",
+    "en": "Foundations of AI and its applications in biomedical engineering, from intelligent agents and health data to search algorithms with Python."
   },
   "centers": [
     "shahed"
@@ -16,34 +16,156 @@
   "defaultLocale": "fa",
   "lessons": [
     {
-      "id": "01-introduction",
+      "id": "session-01-intro-to-ai",
       "title": {
-        "fa": "مقدمهٔ هوش مصنوعی در مهندسی پزشکی",
-        "en": "Introduction to AI in Biomedical Engineering"
+        "fa": "معرفی درس و آشنایی با هوش مصنوعی",
+        "en": "Course Introduction and AI Basics"
       },
       "summary": {
-        "fa": "تعریف هوش مصنوعی، جایگاه آن در مهندسی پزشکی و نقشهٔ کلی دوره.",
-        "en": "Defining AI, its place in biomedical engineering, and the course roadmap."
+        "fa": "تعریف هوش مصنوعی، تاریخچه کوتاه، تفاوت AI و یادگیری ماشین و یادگیری عمیق، و ساختار درس.",
+        "en": "Defining AI, a short history, the difference between AI, machine learning and deep learning, and the course roadmap."
       },
-      "file": "lessons/01-introduction.md",
+      "file": "lessons/session_01_intro_to_ai.md",
       "format": "markdown"
     },
     {
-      "id": "02-pattern-recognition",
+      "id": "session-02-agents-and-llm",
       "title": {
-        "fa": "شناسایی الگو: نگاه اولیه",
-        "en": "Pattern Recognition: A First Look"
+        "fa": "عامل‌های هوشمند و محیط؛ آشنایی مقدماتی با LLM",
+        "en": "Intelligent Agents, Environments, and LLM Basics"
       },
       "summary": {
-        "fa": "مرور معرفی مرحله‌های یک سامانهٔ تشخیص الگو: داده، ویژگی، طبقه‌بندی و ارزیابی.",
-        "en": "An introductory look at the stages of a pattern recognition system."
+        "fa": "مفهوم عامل، حسگر و عملگر، توصیف PEAS، ویژگی‌های محیط و آشنایی مقدماتی با مدل‌های زبانی بزرگ.",
+        "en": "Agents, sensors and actuators, PEAS descriptions, environment properties, and an introduction to large language models."
       },
-      "file": "lessons/02-pattern-recognition.md",
+      "file": "lessons/session_02_agents_and_llm.md",
       "format": "markdown"
+    },
+    {
+      "id": "session-03-health-data-and-genai",
+      "title": {
+        "fa": "داده‌های زیستی و سلامت؛ Big Data و Generative AI",
+        "en": "Health and Biomedical Data, Big Data, and Generative AI"
+      },
+      "summary": {
+        "fa": "انواع داده سلامت و چالش‌های آن، مفاهیم Big Data و Generative AI، و سنجه‌های پایه آزمون تشخیصی.",
+        "en": "Types of health data and their challenges, Big Data and generative AI concepts, and basic diagnostic test metrics."
+      },
+      "file": "lessons/session_03_health_data_and_genai.md",
+      "format": "markdown"
+    },
+    {
+      "id": "session-04-python-workshop",
+      "title": {
+        "fa": "کارگاه مقدماتی پایتون و داده",
+        "en": "Introductory Python and Data Workshop"
+      },
+      "summary": {
+        "fa": "مرور پایتون در Colab و کار با NumPy و Pandas برای بارگذاری و بررسی یک دیتاست.",
+        "en": "A Python refresher in Colab plus NumPy and Pandas for loading and inspecting a dataset."
+      },
+      "file": "lessons/session_04_python_workshop.md",
+      "format": "markdown"
+    },
+    {
+      "id": "session-05-search-bfs-dfs",
+      "title": {
+        "fa": "صورت‌بندی مسئله جست‌وجو؛ BFS و DFS",
+        "en": "Problem Formulation; BFS and DFS"
+      },
+      "summary": {
+        "fa": "اجزای صورت‌بندی مسئله، فضای حالت، مرز جست‌وجو، و اجرای دستی BFS و DFS روی یک گراف.",
+        "en": "Problem formulation components, state space, the frontier, and tracing BFS and DFS on a graph."
+      },
+      "file": "lessons/session_05_search_bfs_dfs.md",
+      "format": "markdown"
+    },
+    {
+      "id": "session-06-uninformed-search-ucs-ids",
+      "title": {
+        "fa": "روش‌های دیگر جست‌وجوی ناآگاهانه؛ IDDFS و UCS",
+        "en": "Other Uninformed Search Methods; IDDFS and UCS"
+      },
+      "summary": {
+        "fa": "تکرار عمق (IDDFS) و جست‌وجوی هزینه یکنواخت (UCS) با ردیابی گام‌به‌گام صف اولویت.",
+        "en": "Iterative deepening (IDDFS) and uniform-cost search (UCS) with step-by-step priority queue traces."
+      },
+      "file": "lessons/session_06_uninformed_search_ucs_ids.md",
+      "format": "markdown"
+    },
+    {
+      "id": "session-07-informed-heuristics",
+      "title": {
+        "fa": "جست‌وجوی آگاهانه و توابع ابتکاری",
+        "en": "Informed Search and Heuristic Functions"
+      },
+      "summary": {
+        "fa": "هیوریستیک‌های منهتن و اقلیدسی، مجاز بودن و ثبات، و جست‌وجوی حریصانه به‌همراه ردیابی OPEN/CLOSED.",
+        "en": "Manhattan and Euclidean heuristics, admissibility and consistency, and greedy best-first search with OPEN/CLOSED traces."
+      },
+      "file": "lessons/session_07_informed_heuristics.md",
+      "format": "markdown"
+    },
+    {
+      "id": "session-08-a-star",
+      "title": {
+        "fa": "الگوریتم *A",
+        "en": "A* Search"
+      },
+      "summary": {
+        "fa": "ترکیب f = g + h، اجرای گام‌به‌گام *A، و نقش هیوریستیک مجاز و ثابت در تضمین بهینگی.",
+        "en": "Combining f = g + h, tracing A* step by step, and how admissible and consistent heuristics guarantee optimality."
+      },
+      "file": "lessons/session_08_a_star.md",
+      "format": "markdown"
+    },
+    {
+      "id": "session-09-search-workshop",
+      "title": {
+        "fa": "کارگاه پیاده‌سازی الگوریتم‌های جست‌وجو",
+        "en": "Search Algorithms Implementation Workshop"
+      },
+      "summary": {
+        "fa": "اجرا و مقایسه BFS، DFS، UCS و *A روی یک گراف مشترک با جدول هزینه، بسط و زمان اجرا.",
+        "en": "Running and comparing BFS, DFS, UCS and A* on a shared graph with path cost, expansions and runtime."
+      },
+      "file": "lessons/session_09_search_workshop.md",
+      "format": "markdown"
+    },
+    {
+      "id": "session-10-local-search-genetic",
+      "title": {
+        "fa": "جست‌وجوی محلی و الگوریتم ژنتیک",
+        "en": "Local Search and Genetic Algorithms"
+      },
+      "summary": {
+        "fa": "صعود قله، شبیه‌سازی تبرید و الگوریتم ژنتیک روی مسئله چیدمان سنسور.",
+        "en": "Hill climbing, simulated annealing and genetic algorithms applied to a sensor placement problem."
+      },
+      "file": "lessons/session_10_local_search_genetic.md",
+      "format": "markdown"
+    }
+  ],
+  "labs": [
+    {
+      "after": 8,
+      "title": {
+        "fa": "آزمایشگاه جست‌وجو روی گرید",
+        "en": "Grid Search Lab"
+      },
+      "summary": {
+        "fa": "گرید را خودتان بچینید، الگوریتم و هیوریستیک را انتخاب کنید و اجرای آن را گام‌به‌گام ببینید.",
+        "en": "Build the grid yourself, pick an algorithm and heuristic, and watch the search run step by step."
+      },
+      "file": "labs/search_lab.html"
     }
   ],
   "tags": [
     "هوش مصنوعی",
-    "مهندسی پزشکی"
-  ]
+    "مهندسی پزشکی",
+    "الگوریتم‌های جست‌وجو",
+    "پایتون"
+  ],
+  "license": "CC-BY-4.0",
+  "updatedAt": "2026-12-02"
 }

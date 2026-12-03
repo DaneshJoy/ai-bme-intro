@@ -7,6 +7,7 @@ const I18N = {
     lessonsEmpty: 'هنوز جلسه‌ای منتشر نشده است.',
     lessonsCount: '{n} جلسه',
     sessionLabel: 'جلسه {n}',
+    labLabel: 'آزمایشگاه تعاملی',
     error: 'دادهٔ دوره بارگذاری نشد.',
     footer: '© ۱۴۰۵ سعید محققی',
     themeLabel: 'تغییر پوسته',
@@ -20,6 +21,7 @@ const I18N = {
     lessonsEmpty: 'No lessons published yet.',
     lessonsCount: '{n} lessons',
     sessionLabel: 'Lesson {n}',
+    labLabel: 'Interactive lab',
     error: 'Course data failed to load.',
     footer: '© 2026 Saeed Mohagheghi',
     themeLabel: 'Toggle theme',
@@ -39,6 +41,13 @@ const state = { lang: 'fa', course: null };
 const num = (n, lang) => (lang === 'fa'
   ? String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d])
   : String(n));
+
+// Manifest files are relative to the docs source root; the built route swaps .md for .html.
+// English lessons live under the /en/ mirror of the course.
+const localePrefix = () => (state.lang === 'en' ? 'en/' : '');
+const lessonHref = (lesson) => (typeof lesson.file === 'string' && lesson.file
+  ? localePrefix() + lesson.file.replace(/\.md$/, '.html')
+  : '');
 
 function t(key, vars) {
   let text = (I18N[state.lang] || I18N.fa)[key] ?? key;
@@ -69,6 +78,72 @@ function syncUrl() {
   history.replaceState(null, '', url);
 }
 
+// Cursor arrow: marks a card that opens the interactive lab instead of a lesson number.
+const LAB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7.2 16.5 2.4-7.3 7.3-2.4L4 4z"/><path d="M14 14l6 6"/></svg>';
+
+function localized(field) {
+  return field ? (field[state.lang] || field.fa || '') : '';
+}
+
+function appendSessionCard(list, { href, badge, title, summary, className }) {
+  const card = document.createElement('li');
+  card.className = 'session';
+  if (className) card.classList.add(className);
+
+  const sheet = document.createElement(href ? 'a' : 'div');
+  sheet.className = 'card';
+  if (href) sheet.setAttribute('href', href);
+
+  const head = document.createElement('div');
+  head.className = 'head';
+  head.appendChild(badge);
+
+  const heading = document.createElement('h3');
+  heading.className = 'title';
+  heading.textContent = title;
+  head.appendChild(heading);
+
+  const line = document.createElement('hr');
+  line.className = 'line';
+  line.setAttribute('aria-hidden', 'true');
+
+  sheet.appendChild(head);
+  sheet.appendChild(line);
+
+  if (summary) {
+    const desc = document.createElement('p');
+    desc.className = 'desc';
+    desc.textContent = summary;
+    sheet.appendChild(desc);
+  }
+  card.appendChild(sheet);
+  list.appendChild(card);
+}
+
+function sessionBadge(index) {
+  const badge = document.createElement('div');
+  badge.className = 'num';
+  badge.setAttribute('role', 'img');
+  badge.setAttribute('aria-label', t('sessionLabel', { n: num(index, state.lang) }));
+  const digit = document.createElement('b');
+  digit.textContent = num(index, state.lang);
+  badge.appendChild(digit);
+  return badge;
+}
+
+function labBadge() {
+  const badge = document.createElement('div');
+  badge.className = 'num';
+  badge.setAttribute('role', 'img');
+  badge.setAttribute('aria-label', t('labLabel'));
+  badge.innerHTML = LAB_ICON; // constant markup, no course data
+  return badge;
+}
+
+function labHref(lab) {
+  return typeof lab.file === 'string' && lab.file ? localePrefix() + lab.file : '';
+}
+
 function renderCourse() {
   const data = state.course;
   const title = courseText('title');
@@ -81,52 +156,40 @@ function renderCourse() {
   $('#course-meta').textContent = t('lessonsCount', { n: num(lessons.length, state.lang) });
   $('#lessons-empty').hidden = lessons.length > 0;
 
+  // labs[].after is the 0-based index of the lesson the lab follows.
+  const labsAfter = new Map();
+  const trailingLabs = [];
+  for (const lab of Array.isArray(data.labs) ? data.labs : []) {
+    if (!lab || typeof lab !== 'object') continue;
+    if (Number.isInteger(lab.after) && lab.after >= 0 && lab.after < lessons.length) {
+      if (!labsAfter.has(lab.after)) labsAfter.set(lab.after, []);
+      labsAfter.get(lab.after).push(lab);
+    } else {
+      trailingLabs.push(lab);
+    }
+  }
+
   const list = $('#lessons');
   list.innerHTML = '';
-  // Prototype card preview only: lessons are not compiled or linked yet (Stage 2 compiler).
+  const addLab = (lab) => appendSessionCard(list, {
+    href: labHref(lab),
+    badge: labBadge(),
+    title: localized(lab.title),
+    summary: localized(lab.summary),
+    className: 'is-lab',
+  });
   let index = 0;
   for (const lesson of lessons) {
     index += 1;
-    const card = document.createElement('li');
-    card.className = 'session';
-
-    const sheet = document.createElement('div');
-    sheet.className = 'card';
-
-    const head = document.createElement('div');
-    head.className = 'head';
-
-    const numBadge = document.createElement('div');
-    numBadge.className = 'num';
-    numBadge.setAttribute('role', 'img');
-    numBadge.setAttribute('aria-label', t('sessionLabel', { n: num(index, state.lang) }));
-    const digit = document.createElement('b');
-    digit.textContent = num(index, state.lang);
-    numBadge.appendChild(digit);
-    head.appendChild(numBadge);
-
-    const heading = document.createElement('h3');
-    heading.className = 'title';
-    heading.textContent = lesson.title ? (lesson.title[state.lang] || lesson.title.fa) : '';
-    head.appendChild(heading);
-
-    const line = document.createElement('hr');
-    line.className = 'line';
-    line.setAttribute('aria-hidden', 'true');
-
-    sheet.appendChild(head);
-    sheet.appendChild(line);
-
-    const summary = lesson.summary ? (lesson.summary[state.lang] || lesson.summary.fa) : '';
-    if (summary) {
-      const desc = document.createElement('p');
-      desc.className = 'desc';
-      desc.textContent = summary;
-      sheet.appendChild(desc);
-    }
-    card.appendChild(sheet);
-    list.appendChild(card);
+    appendSessionCard(list, {
+      href: lessonHref(lesson),
+      badge: sessionBadge(index),
+      title: localized(lesson.title),
+      summary: localized(lesson.summary),
+    });
+    for (const lab of labsAfter.get(index - 1) || []) addLab(lab);
   }
+  trailingLabs.forEach(addLab);
 }
 
 function applyLang(lang) {

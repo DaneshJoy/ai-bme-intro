@@ -45,11 +45,13 @@ export default defineConfig({
   base,
   srcDir: 'docs',
   cleanUrls: false,
+  appearance: false,
   // The grid lab is a standalone full HTML document copied as a static asset, so
   // VitePress cannot resolve it in the page graph and would report it as dead.
   ignoreDeadLinks: [/^\.\/labs\/search_lab(\.html)?$/, /^\.\/en\/labs\/search_lab(\.html)?$/],
-  // Apply the stored sidebar state and language before first paint.
+  // Apply the stored theme and sidebar state before first paint.
   head: [
+    ['script', {}, "try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var r=document.documentElement;r.dataset.theme=t;if(t==='dark')r.classList.add('dark')}catch(e){}"],
     ['script', {}, "try{if(localStorage.getItem('vp-sidebar-collapsed')==='1')document.documentElement.classList.add('sidebar-collapsed')}catch(e){}"],
     ['script', {}, langRedirect]
   ],

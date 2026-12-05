@@ -40,13 +40,13 @@ Base Path: `/courses/ai-bme-intro/` — مرکز: `shahed`
 - نصب: `npm ci` (نسخه‌ها در `package.json` exact و در `package-lock.json` قفل‌اند).
 - اجرا: `npm run dev` / `npm run build` / `npm run preview`.
 - منبع Markdown در `docs/lessons/`، راهنمای کد در `docs/code/README.md`، Assetهای خام (کد پایتون، نوت‌بوک و آزمایشگاه) در `docs/public/` که در خروجی Build زیر `/code/` و `/labs/` سرو می‌شوند.
-- URL جلسات: `/courses/ai-bme-intro/lessons/<file>.html` (با `cleanUrls: false`)؛ آزمایشگاه: `/courses/ai-bme-intro/labs/search_lab.html`.
+- URL جلسات: `/courses/ai-bme-intro/lessons/<file>.html` (با `cleanUrls: false`)؛ آزمایشگاه‌ها: `/courses/ai-bme-intro/labs/search_lab.html` و `/courses/ai-bme-intro/labs/gradient-descent-lab/index.html`.
 - فرمول با KaTeX، نمودار با `Mermaid`، کد با Shiki؛ RTL با `dir: 'rtl'` و `postcss-rtlcss`.
-- `search_lab.html` یک HTML کامل مستقل است (نه Fragment جلسه)؛ در `course.json` زیر `labs[]` ثبت می‌شود و Sanitizer روی آن اجرا نمی‌شود.
+- `search_lab.html` و آزمایشگاه پوشه‌ای `gradient-descent-lab/` هر دو HTML کامل مستقل‌اند (نه Fragment جلسه)؛ در `course.json` زیر `labs[]` ثبت می‌شوند و Sanitizer روی آن‌ها اجرا نمی‌شود.
 
 ## وضعیت
 
-محتوا وارد شده: ده جلسهٔ واقعی Markdown، راهنمای کد، شش فایل پایتون، سه نوت‌بوک و یک آزمایشگاه HTML. Build ویترپرس با Base Path `/courses/ai-bme-intro/` فعال است. صفحهٔ فرود موقت `index.html` هنوز سر جایش است و بعداً با خروجی Build جایگزین می‌شود.
+محتوا وارد شده: یازده جلسهٔ واقعی Markdown، راهنمای کد، شش فایل پایتون، سه نوت‌بوک و دو آزمایشگاه HTML. Build ویترپرس با Base Path `/courses/ai-bme-intro/` فعال است. صفحهٔ فرود موقت `index.html` هنوز سر جایش است و بعداً با خروجی Build جایگزین می‌شود.
 
 ## Prototype صفحه دوره
 

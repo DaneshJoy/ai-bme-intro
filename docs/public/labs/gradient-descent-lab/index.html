@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="آزمایشگاه تعاملی گرادیان کاهشی؛ مشاهده‌ی اثر نرخ یادگیری، نقطه‌ی شروع و شکل تابع خطا">
+  <title>آزمایشگاه گرادیان کاهشی</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="صفحه اصلی آزمایشگاه">
+        <span class="brand-mark">∇</span>
+        <span><b>آزمایشگاه گرادیان کاهشی</b><small>Interactive Gradient Descent Lab</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill"><i></i> کاملاً آفلاین</span>
+        <button class="icon-btn" id="themeBtn" type="button" title="تغییر پوسته" aria-label="تغییر پوسته">◐</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> یادگیری با آزمایش</div>
+          <h1>گرادیان کاهشی را <em>ببین،</em><br class="desktop-break"> نه فقط حفظ کن.</h1>
+          <p>تابع خطا را انتخاب کن، نرخ یادگیری را تغییر بده و حرکت الگوریتم به‌سمت کمینه را گام‌به‌گام مشاهده کن.</p>
+        </div>
+        <div class="formula-card" dir="ltr">
+          <span class="formula-label">UPDATE RULE</span>
+          <div class="formula">θ<sub>t+1</sub> = θ<sub>t</sub> − α · ∇J(θ<sub>t</sub>)</div>
+          <div class="formula-foot"><span>پارامتر</span><span>نرخ یادگیری</span><span>گرادیان</span></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls-panel">
+          <div class="panel-heading"><div><span class="step-tag">۱</span><h2>تنظیم آزمایش</h2></div><button class="text-btn" id="resetAll" type="button">بازنشانی ↺</button></div>
+
+          <label class="field-label" for="functionSelect">تابع هدف</label>
+          <div class="select-wrap"><select id="functionSelect">
+            <option value="quadratic">تابع درجه‌دو — یک کمینه</option>
+            <option value="doublewell">تابع چاه‌دوقلو — دو کمینه‌ی سراسری</option>
+            <option value="tiltedwell">تابع چندکمینه‌ای — کمینه‌ی محلی و سراسری</option>
+            <option value="quartic">تابع تخت — همگرایی کند</option>
+          </select><span>⌄</span></div>
+          <div class="function-note" id="functionNote">یک کاسه‌ی سهمی‌شکل با کمینه‌ی مشخص در θ = 2</div>
+          <div class="equation-box" dir="ltr"><span>J(θ) =</span><strong id="equation">(θ − 2)²</strong></div>
+
+          <div class="control-block">
+            <div class="range-head"><label for="alpha">نرخ یادگیری <b>α</b></label><output id="alphaValue">0.10</output></div>
+            <input id="alpha" type="range" min="0.01" max="1.50" step="0.01" value="0.10">
+            <div class="range-scale"><span>۰٫۰۱ · آهسته</span><span>۱٫۵۰ · بزرگ</span></div>
+          </div>
+          <div class="control-block">
+            <div class="range-head"><label for="start">نقطه‌ی شروع <b>θ₀</b></label><output id="startValue">−4.00</output></div>
+            <input id="start" type="range" min="-4" max="4" step="0.1" value="-4">
+            <div class="range-scale"><span>−۴</span><span>۴</span></div>
+          </div>
+          <div class="control-block">
+            <div class="range-head"><label for="steps">تعداد گام‌ها</label><output id="stepsValue">۲۰</output></div>
+            <input id="steps" type="range" min="1" max="60" step="1" value="20">
+          </div>
+          <div class="control-block speed-control">
+            <div class="range-head"><label for="speed">سرعت پخش</label><output id="speedValue">۱×</output></div>
+            <input id="speed" type="range" min="1" max="5" step="1" value="2">
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn-primary" id="playBtn" type="button"><span>▶</span> اجرای آزمایش</button>
+            <button class="btn btn-secondary" id="stepBtn" type="button">گام بعدی <span>←</span></button>
+          </div>
+          <button class="btn btn-ghost" id="clearBtn" type="button">بازنشانی مسیر آزمایش</button>
+          <div class="hint-box" id="hintBox"><span class="hint-icon">✦</span><p>برای شروع، نرخ یادگیری را تغییر بده یا آزمایش را اجرا کن. می‌توانی روی نمودار نیز کلیک کنی تا نقطه‌ی شروع جابه‌جا شود.</p></div>
+        </aside>
+
+        <div class="visual-column">
+          <section class="panel chart-panel">
+            <div class="panel-heading chart-heading"><div><span class="step-tag">۲</span><h2>مسیر حرکت روی تابع خطا</h2></div><div class="chart-legend"><span><i class="legend-line"></i> تابع خطا</span><span><i class="legend-dot"></i> مسیر الگوریتم</span></div></div>
+            <div class="chart-wrap"><canvas id="lossChart" aria-label="نمودار تابع خطا و مسیر گرادیان کاهشی" role="img"></canvas><div class="chart-tooltip" id="chartTooltip"></div></div>
+            <div class="chart-bottom"><span>برای تعیین نقطه‌ی شروع، روی نمودار کلیک کن</span><span class="chart-axis">پارامتر θ <b>→</b></span></div>
+          </section>
+
+          <section class="panel convergence-panel">
+            <div class="panel-heading chart-heading">
+              <div><span class="step-tag">۳</span><h2>روند تغییر خطا در طول گام‌ها</h2></div>
+              <div class="chart-legend"><span><i class="legend-line convergence-line"></i> مقدار خطا J(θ)</span></div>
+            </div>
+            <div class="convergence-wrap"><canvas id="convergenceChart" aria-label="نمودار تغییر مقدار تابع خطا بر حسب شماره گام" role="img"></canvas></div>
+            <div class="chart-bottom"><span>محور افقی: شماره‌ی گام · محور عمودی: مقدار تابع خطا</span><span class="chart-axis">گام t <b>→</b></span></div>
+          </section>
+
+          <section class="metrics-grid">
+            <article class="metric-card"><div class="metric-icon purple">θ</div><div><span>پارامتر فعلی</span><strong id="metricTheta">−4.0000</strong><small id="metricThetaSub">مقدار اولیه</small></div></article>
+            <article class="metric-card"><div class="metric-icon blue">J</div><div><span>مقدار تابع خطا</span><strong id="metricLoss">36.0000</strong><small>J(θ)</small></div></article>
+            <article class="metric-card"><div class="metric-icon green">∇</div><div><span>گرادیان فعلی</span><strong id="metricGrad">−12.0000</strong><small>dJ / dθ</small></div></article>
+            <article class="metric-card"><div class="metric-icon amber">↻</div><div><span>تعداد گام طی‌شده</span><strong id="metricStep">۰</strong><small id="metricStatus">آماده‌ی اجرا</small></div></article>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-heading"><div><span class="step-tag">۴</span><h2>ردیابی گام‌ها</h2></div><span class="table-count" id="rowCount">۰ رکورد</span></div>
+            <div class="table-scroll"><table><thead><tr><th>گام t</th><th>پارامتر θ</th><th>گرادیان</th><th>خطا J(θ)</th><th>تغییر پارامتر</th></tr></thead><tbody id="historyBody"><tr class="empty-row"><td colspan="5">هنوز گامی اجرا نشده است.</td></tr></tbody></table></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="learning-strip">
+        <div class="learning-title"><span class="step-tag">۵</span><div><h2>در این آزمایش به چه چیزی دقت کنیم؟</h2><p>سه نشانه‌ی مهم در رفتار گرادیان کاهشی</p></div></div>
+        <div class="learning-cards">
+          <article><span class="mini-number">۰۱</span><b>همگرایی آرام</b><p>گام‌ها کوچک‌اند؛ خطا به‌تدریج کاهش می‌یابد، اما رسیدن به کمینه زمان‌بر است.</p></article>
+          <article><span class="mini-number">۰۲</span><b>نوسان اطراف کمینه</b><p>نرخ یادگیری بزرگ است؛ الگوریتم از نقطه‌ی کمینه عبور می‌کند و به سمت دیگر می‌رود.</p></article>
+          <article><span class="mini-number">۰۳</span><b>واگرایی</b><p>گام‌ها بیش از حد بزرگ‌اند؛ فاصله از کمینه و مقدار خطا افزایش پیدا می‌کند.</p></article>
+        </div>
+      </section>
+      <footer><span>آزمایشگاه آموزشی گرادیان کاهشی</span><span>مناسب تدریس و یادگیری مفاهیم بهینه‌سازی</span></footer>
+    </main>
+  </div>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

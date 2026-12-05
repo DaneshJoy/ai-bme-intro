@@ -144,6 +144,19 @@
       },
       "file": "lessons/session_10_local_search_genetic.md",
       "format": "markdown"
+    },
+    {
+      "id": "session-11-continuous-gradient-descent",
+      "title": {
+        "fa": "جست‌وجو در فضای پیوسته و گرادیان کاهشی",
+        "en": "Searching in Continuous State Spaces and Gradient Descent"
+      },
+      "summary": {
+        "fa": "فضای حالت گسسته و پیوسته، مشتق و گرادیان، الگوریتم گرادیان کاهشی، نرخ یادگیری، نقاط ایست و کاربردهای مهندسی پزشکی.",
+        "en": "Discrete and continuous state spaces, derivatives and gradients, gradient descent, learning rates, stationary points, and biomedical applications."
+      },
+      "file": "lessons/session_11_continuous_gradient_descent.md",
+      "format": "markdown"
     }
   ],
   "labs": [
@@ -158,6 +171,18 @@
         "en": "Build the grid yourself, pick an algorithm and heuristic, and watch the search run step by step."
       },
       "file": "labs/search_lab.html"
+    },
+    {
+      "after": 10,
+      "title": {
+        "fa": "آزمایشگاه گرادیان کاهشی",
+        "en": "Gradient Descent Lab"
+      },
+      "summary": {
+        "fa": "تابع خطا را انتخاب کنید، نرخ یادگیری و نقطه‌ی شروع را تغییر دهید و حرکت گرادیان کاهشی را گام‌به‌گام ببینید.",
+        "en": "Pick a loss function, change the learning rate and starting point, and watch gradient descent move step by step."
+      },
+      "file": "labs/gradient-descent-lab/index.html"
     }
   ],
   "tags": [
@@ -167,5 +192,5 @@
     "پایتون"
   ],
   "license": "CC-BY-4.0",
-  "updatedAt": "2026-12-02"
+  "updatedAt": "2026-12-06"
 }

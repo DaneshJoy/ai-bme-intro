@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Interactive gradient descent lab: explore the effect of the learning rate, the starting point, and the shape of the loss function">
+  <title>Gradient Descent Lab</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Lab home">
+        <span class="brand-mark">∇</span>
+        <span><b>Gradient Descent Lab</b><small>Interactive Gradient Descent Lab</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill"><i></i> Fully offline</span>
+        <button class="icon-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> Learn by experimenting</div>
+          <h1><em>See</em> gradient descent,<br class="desktop-break"> don't just memorize it.</h1>
+          <p>Pick a loss function, change the learning rate, and watch the algorithm move toward the minimum step by step.</p>
+        </div>
+        <div class="formula-card" dir="ltr">
+          <span class="formula-label">UPDATE RULE</span>
+          <div class="formula">θ<sub>t+1</sub> = θ<sub>t</sub> − α · ∇J(θ<sub>t</sub>)</div>
+          <div class="formula-foot"><span>Parameter</span><span>Learning rate</span><span>Gradient</span></div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls-panel">
+          <div class="panel-heading"><div><span class="step-tag">1</span><h2>Set up the experiment</h2></div><button class="text-btn" id="resetAll" type="button">Reset ↺</button></div>
+
+          <label class="field-label" for="functionSelect">Objective function</label>
+          <div class="select-wrap"><select id="functionSelect">
+            <option value="quadratic">Quadratic — one minimum</option>
+            <option value="doublewell">Double well — two global minima</option>
+            <option value="tiltedwell">Multi-minimum — local and global minima</option>
+            <option value="quartic">Flat function — slow convergence</option>
+          </select><span>⌄</span></div>
+          <div class="function-note" id="functionNote">A parabolic bowl with a single minimum at θ = 2</div>
+          <div class="equation-box" dir="ltr"><span>J(θ) =</span><strong id="equation">(θ − 2)²</strong></div>
+
+          <div class="control-block">
+            <div class="range-head"><label for="alpha">Learning rate <b>α</b></label><output id="alphaValue">0.10</output></div>
+            <input id="alpha" type="range" min="0.01" max="1.50" step="0.01" value="0.10">
+            <div class="range-scale"><span>0.01 · slow</span><span>1.50 · large</span></div>
+          </div>
+          <div class="control-block">
+            <div class="range-head"><label for="start">Starting point <b>θ₀</b></label><output id="startValue">−4.00</output></div>
+            <input id="start" type="range" min="-4" max="4" step="0.1" value="-4">
+            <div class="range-scale"><span>−4</span><span>4</span></div>
+          </div>
+          <div class="control-block">
+            <div class="range-head"><label for="steps">Number of steps</label><output id="stepsValue">20</output></div>
+            <input id="steps" type="range" min="1" max="60" step="1" value="20">
+          </div>
+          <div class="control-block speed-control">
+            <div class="range-head"><label for="speed">Playback speed</label><output id="speedValue">1×</output></div>
+            <input id="speed" type="range" min="1" max="5" step="1" value="2">
+          </div>
+
+          <div class="button-row">
+            <button class="btn btn-primary" id="playBtn" type="button"><span>▶</span> Run experiment</button>
+            <button class="btn btn-secondary" id="stepBtn" type="button">Next step <span>→</span></button>
+          </div>
+          <button class="btn btn-ghost" id="clearBtn" type="button">Reset the experiment path</button>
+          <div class="hint-box" id="hintBox"><span class="hint-icon">✦</span><p>To start, change the learning rate or run the experiment. You can also click on the chart to move the starting point.</p></div>
+        </aside>
+
+        <div class="visual-column">
+          <section class="panel chart-panel">
+            <div class="panel-heading chart-heading"><div><span class="step-tag">2</span><h2>Descent path on the loss function</h2></div><div class="chart-legend"><span><i class="legend-line"></i> Loss function</span><span><i class="legend-dot"></i> Algorithm path</span></div></div>
+            <div class="chart-wrap"><canvas id="lossChart" aria-label="Loss function and gradient descent path" role="img"></canvas><div class="chart-tooltip" id="chartTooltip"></div></div>
+            <div class="chart-bottom"><span>Click the chart to set the starting point</span><span class="chart-axis">Parameter θ <b>→</b></span></div>
+          </section>
+
+          <section class="panel convergence-panel">
+            <div class="panel-heading chart-heading">
+              <div><span class="step-tag">3</span><h2>Loss trend across steps</h2></div>
+              <div class="chart-legend"><span><i class="legend-line convergence-line"></i> Loss value J(θ)</span></div>
+            </div>
+            <div class="convergence-wrap"><canvas id="convergenceChart" aria-label="Loss value plotted against step number" role="img"></canvas></div>
+            <div class="chart-bottom"><span>Horizontal axis: step number · Vertical axis: loss value</span><span class="chart-axis">Step t <b>→</b></span></div>
+          </section>
+
+          <section class="metrics-grid">
+            <article class="metric-card"><div class="metric-icon purple">θ</div><div><span>Current parameter</span><strong id="metricTheta">−4.0000</strong><small id="metricThetaSub">Initial value</small></div></article>
+            <article class="metric-card"><div class="metric-icon blue">J</div><div><span>Loss value</span><strong id="metricLoss">36.0000</strong><small>J(θ)</small></div></article>
+            <article class="metric-card"><div class="metric-icon green">∇</div><div><span>Current gradient</span><strong id="metricGrad">−12.0000</strong><small>dJ / dθ</small></div></article>
+            <article class="metric-card"><div class="metric-icon amber">↻</div><div><span>Steps taken</span><strong id="metricStep">0</strong><small id="metricStatus">Ready to run</small></div></article>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-heading"><div><span class="step-tag">4</span><h2>Step trace</h2></div><span class="table-count" id="rowCount">0 records</span></div>
+            <div class="table-scroll"><table><thead><tr><th>Step t</th><th>Parameter θ</th><th>Gradient</th><th>Loss J(θ)</th><th>Change</th></tr></thead><tbody id="historyBody"><tr class="empty-row"><td colspan="5">No steps have been run yet.</td></tr></tbody></table></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="learning-strip">
+        <div class="learning-title"><span class="step-tag">5</span><div><h2>What should we watch for?</h2><p>Three important signs in gradient descent behavior</p></div></div>
+        <div class="learning-cards">
+          <article><span class="mini-number">01</span><b>Slow convergence</b><p>The steps are small; the loss decreases gradually, but reaching the minimum takes time.</p></article>
+          <article><span class="mini-number">02</span><b>Oscillation around the minimum</b><p>The learning rate is large; the algorithm overshoots the minimum and moves to the other side.</p></article>
+          <article><span class="mini-number">03</span><b>Divergence</b><p>The steps are too large; the distance from the minimum and the loss value keep increasing.</p></article>
+        </div>
+      </section>
+      <footer><span>Gradient Descent Teaching Lab</span><span>For teaching and learning optimization concepts</span></footer>
+    </main>
+  </div>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

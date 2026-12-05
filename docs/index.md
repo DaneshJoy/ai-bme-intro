@@ -18,10 +18,13 @@ title: مقدمه هوش مصنوعی و کاربرد آن در مهندسی پ�
 8. [الگوریتم *A](./lessons/session_08_a_star.html)
 9. [کارگاه پیاده‌سازی الگوریتم‌های جست‌وجو](./lessons/session_09_search_workshop.html)
 10. [جست‌وجوی محلی و الگوریتم ژنتیک](./lessons/session_10_local_search_genetic.html)
+11. [جست‌وجو در فضای پیوسته و گرادیان کاهشی](./lessons/session_11_continuous_gradient_descent.html)
 
 ## آزمایشگاه
 
 <a href="./labs/search_lab.html" target="_self">آزمایشگاه جست‌وجو روی گرید</a>
+<br>
+<a href="./labs/gradient-descent-lab/index.html" target="_self">آزمایشگاه گرادیان کاهشی</a>
 
 ## کد و نوت‌بوک
 

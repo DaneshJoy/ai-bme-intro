@@ -18,10 +18,13 @@ Foundations of AI and its applications in biomedical engineering, from intellige
 8. [A\* Search](./lessons/session_08_a_star.html)
 9. [Search Algorithms Implementation Workshop](./lessons/session_09_search_workshop.html)
 10. [Local Search and Genetic Algorithms](./lessons/session_10_local_search_genetic.html)
+11. [Searching in Continuous State Spaces and Gradient Descent](./lessons/session_11_continuous_gradient_descent.html)
 
 ## Lab
 
 <a href="./labs/search_lab.html" target="_self">Grid Search Lab</a>
+<br>
+<a href="./labs/gradient-descent-lab/index.html" target="_self">Gradient Descent Lab</a>
 
 ## Code and Notebooks
 

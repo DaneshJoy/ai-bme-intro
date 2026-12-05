@@ -48,7 +48,12 @@ export default defineConfig({
   appearance: false,
   // The grid lab is a standalone full HTML document copied as a static asset, so
   // VitePress cannot resolve it in the page graph and would report it as dead.
-  ignoreDeadLinks: [/^\.\/labs\/search_lab(\.html)?$/, /^\.\/en\/labs\/search_lab(\.html)?$/],
+  ignoreDeadLinks: [
+    /^\.\/labs\/search_lab(\.html)?$/,
+    /^\.\/en\/labs\/search_lab(\.html)?$/,
+    /^\.\/labs\/gradient-descent-lab(\/index\.html)?$/,
+    /^\.\/en\/labs\/gradient-descent-lab(\/index\.html)?$/
+  ],
   // Apply the stored theme and sidebar state before first paint.
   head: [
     ['script', {}, "try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';var r=document.documentElement;r.dataset.theme=t;if(t==='dark')r.classList.add('dark')}catch(e){}"],
@@ -60,7 +65,9 @@ export default defineConfig({
     theme: { light: 'github-light', dark: 'github-dark' },
     codeCopyButtonTitle: 'کپی',
     config(md) {
-      md.use(katex, { throwOnError: true })
+      // "all" keeps $...$/$$...$$ and adds the \(...\)/\[...\] form used by
+      // imported lesson sources.
+      md.use(katex, { throwOnError: true, delimiters: 'all' })
       // @mdit/plugin-katex catches KaTeX ParseError and emits .katex-error, so
       // throwOnError alone never fails the build; turn bad formulas into errors.
       const failOnKatexError = (name) => {

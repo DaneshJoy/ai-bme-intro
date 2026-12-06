@@ -1,5 +1,7 @@
 ---
 title: Introduction to AI and Its Application in Biomedical Engineering
+outline: false
+aside: false
 ---
 
 # Introduction to AI and Its Application in Biomedical Engineering

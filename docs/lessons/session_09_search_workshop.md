@@ -126,3 +126,7 @@ python code/session_09_search_workshop.py
 - Russell & Norvig (2016)، فصل ۳: جست‌وجوی اول-سطح، اول-عمق، یکنواخت هزینه و *A (بخش‌های مرور جلسات ۵ تا ۸)
 - Liu (2017)، Python Machine Learning by Example: بخش‌های مقدماتی پایتون برای خواندن راحت کد کارگاه
 - محتوای مدرس: اسلاید و نکات جلسات ۵ تا ۸ به‌عنوان مرجع نظری این کارگاه
+
+---
+
+<a class="lab-cta" href="../labs/search_lab.html" target="_self">باز کردن آزمایشگاه جست‌وجو روی گرید</a>

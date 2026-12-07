@@ -1052,3 +1052,7 @@ $$
 - Boyd & Vandenberghe (2004)، *Convex Optimization*، فصل ۹؛ به‌ویژه مقدمه‌ی روش‌های گرادیانی.
 - برای پیوند با شبکه‌های عصبی، مطالعه‌ی مبحث پس‌انتشار خطا و روش‌های بهینه‌سازی در منابع یادگیری عمیق.
 
+
+---
+
+<a class="lab-cta" href="../labs/gradient-descent-lab/index.html" target="_self">باز کردن آزمایشگاه گرادیان کاهشی</a>

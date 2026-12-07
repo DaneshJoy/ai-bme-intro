@@ -1,5 +1,0 @@
-Noto Sans Arabic files are included as local offline fallback fonts.
-Vazirmatn is NOT bundled in this archive because the font binary could not be retrieved in this environment.
-See ../README.md for the exact official font path and @font-face declaration.
-Vazirmatn upstream project: https://github.com/rastikerdar/vazirmatn
-Vazirmatn license: SIL Open Font License 1.1.

@@ -1039,3 +1039,7 @@ Increase the learning rate from 0.05 to 0.4. Compare the optimization behavior f
 - Liu (2017), material on the application of gradient descent in machine learning.
 - Boyd & Vandenberghe (2004), *Convex Optimization*, Chapter 9, particularly the introduction to gradient methods.
 - For the connection to neural networks, review backpropagation and optimization methods in deep learning references.
+
+---
+
+<a class="lab-cta" href="../labs/gradient-descent-lab/index.html" target="_self">Open the Gradient Descent Lab</a>

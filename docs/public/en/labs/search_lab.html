@@ -27,15 +27,13 @@ try{
 @font-face{font-family:'Vazirmatn';src:url('../../fonts/Vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{--bg:#eef1f7;--card:#fff;--ink:#1d2433;--mute:#667089;--line:#d9deea;--acc:#3b5bdb;--accink:#fff;
 --cell:#fbfcff;--grid:#e3e7f1;--wall:#2a3350;--mud:#d8b98a;--front:#a5c8ff;--exp:#d3c6ff;--path:#ffa41b;--start:#12a36a;--goal:#e5484d;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#10131b;--card:#1a1f2d;--ink:#e7eaf4;--mute:#9aa3bb;--line:#2b3247;--acc:#7e95ff;--accink:#10131b;
---cell:#151925;--grid:#262c3e;--wall:#6f7ba3;--mud:#7d6338;--front:#2f5287;--exp:#4a3f88;--path:#ffb347;--start:#2fd08c;--goal:#ff6b70;color-scheme:dark}}
+html.dark{--bg:#10131b;--card:#1a1f2d;--ink:#e7eaf4;--mute:#9aa3bb;--line:#2b3247;--acc:#7e95ff;--accink:#10131b;
+--cell:#151925;--grid:#262c3e;--wall:#6f7ba3;--mud:#7d6338;--front:#2f5287;--exp:#4a3f88;--path:#ffb347;--start:#2fd08c;--goal:#ff6b70;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Vazirmatn",Tahoma,system-ui,sans-serif;padding:20px 14px 40px}
-.wrap{max-width:900px;margin:0 auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Vazirmatn",Tahoma,system-ui,sans-serif;padding:0}
+.wrap{max-width:900px;margin:0 auto;padding:20px 14px 40px}
 h1{font-size:24px;margin:0 0 2px}
 .sub{color:var(--mute);margin:0 0 16px}
-.back{display:inline-block;margin-bottom:10px;color:var(--acc);text-decoration:none;font-size:14px}
-.back:hover{text-decoration:underline}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row+.row{margin-top:10px}
@@ -59,14 +57,12 @@ th,td{padding:6px 8px;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:normal}
 td:first-child,th:first-child{text-align:start}
 .ok{color:var(--start)}.bad{color:var(--goal)}
-.lang-toggle{position:fixed;inset-block-start:14px;inset-inline-end:16px;z-index:110;display:grid;place-items:center;min-inline-size:40px;block-size:40px;padding-inline:.6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.875rem;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.lang-toggle:hover{border-color:var(--acc);color:var(--acc)}
 </style>
+<link rel="stylesheet" href="../../labs/lab-header.css">
+<script src="../../labs/lab-header.js" data-course="/courses/ai-bme-intro/" data-title="Introduction to AI and Its Application in Biomedical Engineering"></script>
 </head>
 <body>
-<button class="lang-toggle" id="langBtn" type="button" aria-label="تغییر زبان">EN</button>
 <div class="wrap">
-<a class="back" id="back" href="/courses/ai-bme-intro/">→ بازگشت به درس</a>
 <h1 id="labTitle" data-i18n="title">آزمایشگاه جست‌وجو روی گرید</h1>
 <p class="sub" id="labSub" data-i18n="sub">شروع، هدف و مانع بگذارید، الگوریتم را انتخاب کنید و اجرای آن را گام‌به‌گام ببینید.</p>
 
@@ -131,7 +127,6 @@ td:first-child,th:first-child{text-align:start}
 const I18N={
  fa:{
   docTitle:'آزمایشگاه جست‌وجو روی گرید',
-  back:'→ بازگشت به درس',
   title:'آزمایشگاه جست‌وجو روی گرید',
   sub:'شروع، هدف و مانع بگذارید، الگوریتم را انتخاب کنید و اجرای آن را گام‌به‌گام ببینید.',
   tools:'ابزار:',wall:'مانع',mud:'ناحیه کند (هزینه ۵)',toolStart:'شروع',toolGoal:'هدف',erase:'پاک‌کن',
@@ -142,7 +137,7 @@ const I18N={
   thAlgo:'الگوریتم',thExpanded:'بسط',thLen:'طول',thCost:'هزینه',thOptimal:'بهینه؟',
   ready:'آماده',searching:'در حال جست‌وجو…',stopped:'متوقف شد',pathFound:'مسیر پیدا شد',noPath:'مسیری وجود ندارد',
   iddfsDepth:'IDDFS · عمق {n}',yes:'بله',no:'خیر',noPathRow:'مسیر ندارد',
-  langToggle:'EN',langLabel:'تغییر زبان',canvasAria:'گرید جست‌وجو',
+  canvasAria:'گرید جست‌وجو',
   descBfs:'BFS با صف FIFO لایه‌به‌لایه جلو می‌رود. کمترین تعداد قدم را می‌دهد، ولی هزینه‌ها را نادیده می‌گیرد.',
   descDfs:'DFS با پشته تا ته یک مسیر می‌رود. سریع است ولی مسیرش معمولاً بلند و غیربهینه است.',
   descIddfs:'IDDFS همان DFS با محدودیت عمق است که مرحله‌به‌مرحله بیشتر می‌شود (با هر مرحله نقشه پاک می‌شود). کمترین قدم را می‌دهد، با حافظه کم و بسط‌های تکراری.',
@@ -152,7 +147,6 @@ const I18N={
  },
  en:{
   docTitle:'Grid Search Lab',
-  back:'← Back to course',
   title:'Grid Search Lab',
   sub:'Place the start, goal and obstacles, choose an algorithm, and watch it run step by step.',
   tools:'Tools:',wall:'Wall',mud:'Slow area (cost 5)',toolStart:'Start',toolGoal:'Goal',erase:'Eraser',
@@ -163,7 +157,7 @@ const I18N={
   thAlgo:'Algorithm',thExpanded:'Expanded',thLen:'Length',thCost:'Cost',thOptimal:'Optimal?',
   ready:'Ready',searching:'Searching…',stopped:'Stopped',pathFound:'Path found',noPath:'No path exists',
   iddfsDepth:'IDDFS · depth {n}',yes:'Yes',no:'No',noPathRow:'No path',
-  langToggle:'فا',langLabel:'Switch language',canvasAria:'Search grid',
+  canvasAria:'Search grid',
   descBfs:'BFS advances layer by layer with a FIFO queue. It finds the fewest steps but ignores costs.',
   descDfs:'DFS follows one path to the end with a stack. It is fast, but its path is usually long and non-optimal.',
   descIddfs:'IDDFS is DFS with a depth limit that grows step by step (the map is cleared each round). It finds the fewest steps with low memory but repeats expansions.',
@@ -406,6 +400,7 @@ $('cmp').onclick=()=>{
 };
 
 window.addEventListener('resize',resize);
+document.addEventListener('labthemechange',draw);
 
 function applyLang(l){
   lang=l;
@@ -414,10 +409,6 @@ function applyLang(l){
   document.title=t('docTitle');
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.i18nAria))});
-  $('back').textContent=t('back');
-  $('back').href=location.protocol==='file:'?'index.html':(lang==='en'?'/courses/ai-bme-intro/en/':'/courses/ai-bme-intro/');
-  $('langBtn').textContent=t('langToggle');
-  $('langBtn').setAttribute('aria-label',t('langLabel'));
   cv.setAttribute('aria-label',t('canvasAria'));
   $('go').textContent=phase==='search'?t('stop'):t('go');
   if(phase==='idle')setStats(t('ready'),0,null,null);
@@ -425,25 +416,9 @@ function applyLang(l){
   syncUI();
 }
 
-$('langBtn').onclick=()=>{
-  const next=lang==='en'?'fa':'en';
-  try{localStorage.setItem('lang',next)}catch(e){}
-  if(location.protocol!=='file:'){
-    const p=location.pathname;
-    const target=next==='en'?p.replace('/labs/search_lab.html','/en/labs/search_lab.html'):p.replace('/en/labs/search_lab.html','/labs/search_lab.html');
-    const u=new URL(location.href);
-    u.pathname=target;u.searchParams.delete('lang');
-    location.assign(u.toString());
-    return;
-  }
-  clearSearch();
-  applyLang(next);
-};
-
 try{const q=new URLSearchParams(location.search).get('lang');const stored=q==='en'||q==='fa'?q:localStorage.getItem('lang');lang=stored==='en'?'en':stored==='fa'?'fa':(/\/en\/labs\/search_lab\.html$/.test(location.pathname)?'en':'fa')}catch(e){lang=/\/en\/labs\/search_lab\.html$/.test(location.pathname)?'en':'fa'}
 applyLang(lang);
 resize();
-if(location.protocol==='file:')document.querySelector('.back').href='index.html';
 </script>
 </body>
 </html>

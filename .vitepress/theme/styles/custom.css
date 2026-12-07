@@ -371,3 +371,28 @@ body::before {
   mask-image: linear-gradient(90deg, transparent, black 55%, black);
 }
 
+
+/* In-lesson entry point to a standalone lab (see lessons 9 and 11). */
+.vp-doc a.lab-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0.5rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-neutral-inverse);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.25s;
+}
+
+.vp-doc a.lab-cta:hover {
+  background: var(--vp-c-brand-2);
+  color: var(--vp-c-neutral-inverse);
+}
+
+.vp-doc a.lab-cta:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}

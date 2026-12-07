@@ -15,24 +15,14 @@ const lessonItems = (locale: 'fa' | 'en') => course.lessons.map((l, index) => ({
   link: (locale === 'fa' ? '/' : '/en/') + l.file.replace(/\.md$/, '.html')
 }))
 
-const labItems = (locale: 'fa' | 'en') => (course.labs?.length
-  ? course.labs.map((l) => ({
-      text: locale === 'fa' ? l.title.fa : l.title.en,
-      link: (locale === 'fa' ? '/' : '/en/') + l.file,
-      // The lab is a standalone HTML file, not a VitePress page. The SPA
-      // router skips links that carry target, so the browser loads it directly.
-      target: '_self'
-    }))
-  : [])
-
+// Labs are standalone static pages, not VitePress routes. They stay out of the
+// sidebar so the lesson "next" footer never chains into a lab; both are reachable
+// from the course landing page and from the lessons that introduce them.
 const sidebar = (locale: 'fa' | 'en') => [
   {
     text: locale === 'fa' ? 'جلسه‌ها' : 'Lessons',
     items: lessonItems(locale)
-  },
-  ...(labItems(locale).length
-    ? [{ text: locale === 'fa' ? 'آزمایشگاه' : 'Lab', items: labItems(locale) }]
-    : [])
+  }
 ]
 
 // Redirect before first paint when the language chosen on the portal or a

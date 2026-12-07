@@ -1,0 +1,153 @@
+/* Course header for standalone labs (courses/ai-bme-intro). Mirrors the
+   VitePress navbar: course title -> lesson list, theme and language toggles. */
+:root {
+  --lab-header-h: 59px;
+  --labhdr-bg: #fafefe;
+  --labhdr-ink: #1a1a2e;
+  --labhdr-mute: #5a6a7a;
+  --labhdr-line: #d1d9e8;
+  --labhdr-brand: #2f6fe0;
+  --labhdr-pill-bg: #e6f7f0;
+  --labhdr-pill-line: #d3f0e5;
+  --labhdr-pill-ink: #178c68;
+}
+
+html.dark {
+  --labhdr-bg: #202630;
+  --labhdr-ink: #e6edf3;
+  --labhdr-mute: #8b949e;
+  --labhdr-line: #30363d;
+  --labhdr-brand: #4f9cf9;
+  --labhdr-pill-bg: #173b35;
+  --labhdr-pill-line: #225348;
+  --labhdr-pill-ink: #8ee0c3;
+}
+
+.lab-course-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 9px clamp(14px, 3.5vw, 32px);
+  background: var(--labhdr-bg);
+  border-block-end: 1px solid var(--labhdr-line);
+  color: var(--labhdr-ink);
+  font-family: 'Vazirmatn', system-ui, Tahoma, sans-serif;
+  line-height: 1.5;
+}
+
+.lab-course-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.lab-course-title {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lab-course-title:hover { color: var(--labhdr-brand); }
+
+.lab-course-link {
+  flex: none;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--labhdr-line);
+  border-radius: 999px;
+  color: var(--labhdr-mute);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lab-course-link:hover {
+  border-color: var(--labhdr-brand);
+  color: var(--labhdr-brand);
+}
+
+.lab-course-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lab-course-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--labhdr-pill-line);
+  border-radius: 999px;
+  background: var(--labhdr-pill-bg);
+  color: var(--labhdr-pill-ink);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.lab-course-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lab-lang-toggle,
+.lab-theme-toggle {
+  display: grid;
+  place-items: center;
+  min-inline-size: 40px;
+  block-size: 40px;
+  padding: 0 0.55rem;
+  border: 1px solid var(--labhdr-line);
+  border-radius: 999px;
+  background: var(--labhdr-bg);
+  color: var(--labhdr-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.lab-lang-toggle:hover,
+.lab-theme-toggle:hover {
+  border-color: var(--labhdr-brand);
+  color: var(--labhdr-brand);
+}
+
+.lab-lang-toggle:focus-visible,
+.lab-theme-toggle:focus-visible {
+  outline: 2px solid var(--labhdr-brand);
+  outline-offset: 2px;
+}
+
+.lab-theme-toggle svg {
+  inline-size: 19px;
+  block-size: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html.dark .lab-icon-sun,
+html:not(.dark) .lab-icon-moon { display: none; }
+
+@media (max-width: 620px) {
+  .lab-course-header { gap: 8px; padding-block: 8px; }
+  .lab-course-link { display: none; }
+  .lab-course-title { font-size: 0.86rem; }
+}

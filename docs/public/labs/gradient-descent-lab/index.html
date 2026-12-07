@@ -7,35 +7,31 @@
   <meta name="description" content="آزمایشگاه تعاملی گرادیان کاهشی؛ مشاهده‌ی اثر نرخ یادگیری، نقطه‌ی شروع و شکل تابع خطا">
   <title>آزمایشگاه گرادیان کاهشی</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../lab-header.css">
+  <script src="../lab-header.js" data-course="/courses/ai-bme-intro/" data-title="مقدمه هوش مصنوعی و کاربرد آن در مهندسی پزشکی" data-pill="تعاملی"></script>
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="صفحه اصلی آزمایشگاه">
-        <span class="brand-mark">∇</span>
-        <span><b>آزمایشگاه گرادیان کاهشی</b><small>Interactive Gradient Descent Lab</small></span>
-      </a>
-      <div class="top-actions">
-        <span class="offline-pill"><i></i> کاملاً آفلاین</span>
-        <button class="icon-btn" id="themeBtn" type="button" title="تغییر پوسته" aria-label="تغییر پوسته">◐</button>
-      </div>
-    </header>
-
     <main id="top">
       <section class="intro">
         <div class="intro-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span> یادگیری با آزمایش</div>
-          <h1>گرادیان کاهشی را <em>ببین،</em><br class="desktop-break"> نه فقط حفظ کن.</h1>
+          <h1>گرادیان کاهشی را <em>ببین</em></h1>
           <p>تابع خطا را انتخاب کن، نرخ یادگیری را تغییر بده و حرکت الگوریتم به‌سمت کمینه را گام‌به‌گام مشاهده کن.</p>
         </div>
         <div class="formula-card" dir="ltr">
           <span class="formula-label">UPDATE RULE</span>
           <div class="formula">θ<sub>t+1</sub> = θ<sub>t</sub> − α · ∇J(θ<sub>t</sub>)</div>
-          <div class="formula-foot"><span>پارامتر</span><span>نرخ یادگیری</span><span>گرادیان</span></div>
         </div>
       </section>
 
       <section class="workspace">
+        <div class="action-bar" role="toolbar" aria-label="کنترل اجرای آزمایش">
+          <button class="btn btn-primary" id="playBtn" type="button"><span>▶</span> اجرای آزمایش</button>
+          <button class="btn btn-secondary" id="stepBtn" type="button">گام بعدی <span>←</span></button>
+          <button class="btn btn-ghost" id="clearBtn" type="button">بازنشانی مسیر آزمایش</button>
+        </div>
+
         <aside class="panel controls-panel">
           <div class="panel-heading"><div><span class="step-tag">۱</span><h2>تنظیم آزمایش</h2></div><button class="text-btn" id="resetAll" type="button">بازنشانی ↺</button></div>
 
@@ -68,20 +64,24 @@
             <input id="speed" type="range" min="1" max="5" step="1" value="2">
           </div>
 
-          <div class="button-row">
-            <button class="btn btn-primary" id="playBtn" type="button"><span>▶</span> اجرای آزمایش</button>
-            <button class="btn btn-secondary" id="stepBtn" type="button">گام بعدی <span>←</span></button>
-          </div>
-          <button class="btn btn-ghost" id="clearBtn" type="button">بازنشانی مسیر آزمایش</button>
           <div class="hint-box" id="hintBox"><span class="hint-icon">✦</span><p>برای شروع، نرخ یادگیری را تغییر بده یا آزمایش را اجرا کن. می‌توانی روی نمودار نیز کلیک کنی تا نقطه‌ی شروع جابه‌جا شود.</p></div>
         </aside>
 
         <div class="visual-column">
-          <section class="panel chart-panel">
+          <div class="chart-row">
+            <section class="panel chart-panel">
             <div class="panel-heading chart-heading"><div><span class="step-tag">۲</span><h2>مسیر حرکت روی تابع خطا</h2></div><div class="chart-legend"><span><i class="legend-line"></i> تابع خطا</span><span><i class="legend-dot"></i> مسیر الگوریتم</span></div></div>
             <div class="chart-wrap"><canvas id="lossChart" aria-label="نمودار تابع خطا و مسیر گرادیان کاهشی" role="img"></canvas><div class="chart-tooltip" id="chartTooltip"></div></div>
             <div class="chart-bottom"><span>برای تعیین نقطه‌ی شروع، روی نمودار کلیک کن</span><span class="chart-axis">پارامتر θ <b>→</b></span></div>
-          </section>
+            </section>
+
+            <section class="metrics-grid">
+              <article class="metric-card"><div class="metric-icon purple">θ</div><div><span>پارامتر فعلی</span><strong id="metricTheta">−4.0000</strong><small id="metricThetaSub">مقدار اولیه</small></div></article>
+              <article class="metric-card"><div class="metric-icon blue">J</div><div><span>مقدار تابع خطا</span><strong id="metricLoss">36.0000</strong><small>J(θ)</small></div></article>
+              <article class="metric-card"><div class="metric-icon green">∇</div><div><span>گرادیان فعلی</span><strong id="metricGrad">−12.0000</strong><small>dJ / dθ</small></div></article>
+              <article class="metric-card"><div class="metric-icon amber">↻</div><div><span>تعداد گام طی‌شده</span><strong id="metricStep">۰</strong><small id="metricStatus">آماده‌ی اجرا</small></div></article>
+            </section>
+          </div>
 
           <section class="panel convergence-panel">
             <div class="panel-heading chart-heading">
@@ -90,13 +90,6 @@
             </div>
             <div class="convergence-wrap"><canvas id="convergenceChart" aria-label="نمودار تغییر مقدار تابع خطا بر حسب شماره گام" role="img"></canvas></div>
             <div class="chart-bottom"><span>محور افقی: شماره‌ی گام · محور عمودی: مقدار تابع خطا</span><span class="chart-axis">گام t <b>→</b></span></div>
-          </section>
-
-          <section class="metrics-grid">
-            <article class="metric-card"><div class="metric-icon purple">θ</div><div><span>پارامتر فعلی</span><strong id="metricTheta">−4.0000</strong><small id="metricThetaSub">مقدار اولیه</small></div></article>
-            <article class="metric-card"><div class="metric-icon blue">J</div><div><span>مقدار تابع خطا</span><strong id="metricLoss">36.0000</strong><small>J(θ)</small></div></article>
-            <article class="metric-card"><div class="metric-icon green">∇</div><div><span>گرادیان فعلی</span><strong id="metricGrad">−12.0000</strong><small>dJ / dθ</small></div></article>
-            <article class="metric-card"><div class="metric-icon amber">↻</div><div><span>تعداد گام طی‌شده</span><strong id="metricStep">۰</strong><small id="metricStatus">آماده‌ی اجرا</small></div></article>
           </section>
 
           <section class="panel history-panel">

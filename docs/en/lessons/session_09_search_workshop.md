@@ -126,3 +126,7 @@ Report the comparison table from an actual run of the code; for each of Experime
 - Russell & Norvig (2016), Chapter 3: breadth-first, depth-first, uniform-cost search, and A* (the review parts of sessions 5 to 8)
 - Liu (2017), Python Machine Learning by Example: the introductory Python sections, for reading the workshop code comfortably
 - Instructor's material: the slides and notes of sessions 5 to 8 as the theoretical reference for this workshop
+
+---
+
+<a class="lab-cta" href="../labs/search_lab.html" target="_self">Open the Grid Search Lab</a>

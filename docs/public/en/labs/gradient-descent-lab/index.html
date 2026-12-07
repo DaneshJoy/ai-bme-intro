@@ -6,36 +6,32 @@
   <meta name="theme-color" content="#101827">
   <meta name="description" content="Interactive gradient descent lab: explore the effect of the learning rate, the starting point, and the shape of the loss function">
   <title>Gradient Descent Lab</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../../../labs/gradient-descent-lab/assets/css/style.css">
+  <link rel="stylesheet" href="../../../labs/lab-header.css">
+  <script src="../../../labs/lab-header.js" data-course="/courses/ai-bme-intro/" data-title="Introduction to AI and Its Application in Biomedical Engineering" data-pill="Interactive"></script>
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="Lab home">
-        <span class="brand-mark">∇</span>
-        <span><b>Gradient Descent Lab</b><small>Interactive Gradient Descent Lab</small></span>
-      </a>
-      <div class="top-actions">
-        <span class="offline-pill"><i></i> Fully offline</span>
-        <button class="icon-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">◐</button>
-      </div>
-    </header>
-
     <main id="top">
       <section class="intro">
         <div class="intro-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span> Learn by experimenting</div>
-          <h1><em>See</em> gradient descent,<br class="desktop-break"> don't just memorize it.</h1>
+          <h1><em>See</em> gradient descent</h1>
           <p>Pick a loss function, change the learning rate, and watch the algorithm move toward the minimum step by step.</p>
         </div>
         <div class="formula-card" dir="ltr">
           <span class="formula-label">UPDATE RULE</span>
           <div class="formula">θ<sub>t+1</sub> = θ<sub>t</sub> − α · ∇J(θ<sub>t</sub>)</div>
-          <div class="formula-foot"><span>Parameter</span><span>Learning rate</span><span>Gradient</span></div>
         </div>
       </section>
 
       <section class="workspace">
+        <div class="action-bar" role="toolbar" aria-label="Experiment controls">
+          <button class="btn btn-primary" id="playBtn" type="button"><span>▶</span> Run experiment</button>
+          <button class="btn btn-secondary" id="stepBtn" type="button">Next step <span>→</span></button>
+          <button class="btn btn-ghost" id="clearBtn" type="button">Reset the experiment path</button>
+        </div>
+
         <aside class="panel controls-panel">
           <div class="panel-heading"><div><span class="step-tag">1</span><h2>Set up the experiment</h2></div><button class="text-btn" id="resetAll" type="button">Reset ↺</button></div>
 
@@ -64,24 +60,28 @@
             <input id="steps" type="range" min="1" max="60" step="1" value="20">
           </div>
           <div class="control-block speed-control">
-            <div class="range-head"><label for="speed">Playback speed</label><output id="speedValue">1×</output></div>
+            <div class="range-head"><label for="speed">Playback speed</label><output id="speedValue">2×</output></div>
             <input id="speed" type="range" min="1" max="5" step="1" value="2">
           </div>
 
-          <div class="button-row">
-            <button class="btn btn-primary" id="playBtn" type="button"><span>▶</span> Run experiment</button>
-            <button class="btn btn-secondary" id="stepBtn" type="button">Next step <span>→</span></button>
-          </div>
-          <button class="btn btn-ghost" id="clearBtn" type="button">Reset the experiment path</button>
           <div class="hint-box" id="hintBox"><span class="hint-icon">✦</span><p>To start, change the learning rate or run the experiment. You can also click on the chart to move the starting point.</p></div>
         </aside>
 
         <div class="visual-column">
-          <section class="panel chart-panel">
-            <div class="panel-heading chart-heading"><div><span class="step-tag">2</span><h2>Descent path on the loss function</h2></div><div class="chart-legend"><span><i class="legend-line"></i> Loss function</span><span><i class="legend-dot"></i> Algorithm path</span></div></div>
-            <div class="chart-wrap"><canvas id="lossChart" aria-label="Loss function and gradient descent path" role="img"></canvas><div class="chart-tooltip" id="chartTooltip"></div></div>
-            <div class="chart-bottom"><span>Click the chart to set the starting point</span><span class="chart-axis">Parameter θ <b>→</b></span></div>
-          </section>
+          <div class="chart-row">
+            <section class="panel chart-panel">
+              <div class="panel-heading chart-heading"><div><span class="step-tag">2</span><h2>Descent path on the loss function</h2></div><div class="chart-legend"><span><i class="legend-line"></i> Loss function</span><span><i class="legend-dot"></i> Algorithm path</span></div></div>
+              <div class="chart-wrap"><canvas id="lossChart" aria-label="Loss function and gradient descent path" role="img"></canvas><div class="chart-tooltip" id="chartTooltip"></div></div>
+              <div class="chart-bottom"><span>Click the chart to set the starting point</span><span class="chart-axis">Parameter θ <b>→</b></span></div>
+            </section>
+
+            <section class="metrics-grid">
+              <article class="metric-card"><div class="metric-icon purple">θ</div><div><span>Current parameter</span><strong id="metricTheta">−4.0000</strong><small id="metricThetaSub">Initial value</small></div></article>
+              <article class="metric-card"><div class="metric-icon blue">J</div><div><span>Loss value</span><strong id="metricLoss">36.0000</strong><small>J(θ)</small></div></article>
+              <article class="metric-card"><div class="metric-icon green">∇</div><div><span>Current gradient</span><strong id="metricGrad">−12.0000</strong><small>dJ / dθ</small></div></article>
+              <article class="metric-card"><div class="metric-icon amber">↻</div><div><span>Steps taken</span><strong id="metricStep">0</strong><small id="metricStatus">Ready to run</small></div></article>
+            </section>
+          </div>
 
           <section class="panel convergence-panel">
             <div class="panel-heading chart-heading">
@@ -90,13 +90,6 @@
             </div>
             <div class="convergence-wrap"><canvas id="convergenceChart" aria-label="Loss value plotted against step number" role="img"></canvas></div>
             <div class="chart-bottom"><span>Horizontal axis: step number · Vertical axis: loss value</span><span class="chart-axis">Step t <b>→</b></span></div>
-          </section>
-
-          <section class="metrics-grid">
-            <article class="metric-card"><div class="metric-icon purple">θ</div><div><span>Current parameter</span><strong id="metricTheta">−4.0000</strong><small id="metricThetaSub">Initial value</small></div></article>
-            <article class="metric-card"><div class="metric-icon blue">J</div><div><span>Loss value</span><strong id="metricLoss">36.0000</strong><small>J(θ)</small></div></article>
-            <article class="metric-card"><div class="metric-icon green">∇</div><div><span>Current gradient</span><strong id="metricGrad">−12.0000</strong><small>dJ / dθ</small></div></article>
-            <article class="metric-card"><div class="metric-icon amber">↻</div><div><span>Steps taken</span><strong id="metricStep">0</strong><small id="metricStatus">Ready to run</small></div></article>
           </section>
 
           <section class="panel history-panel">
@@ -117,6 +110,6 @@
       <footer><span>Gradient Descent Teaching Lab</span><span>For teaching and learning optimization concepts</span></footer>
     </main>
   </div>
-  <script src="assets/js/app.js" defer></script>
+  <script src="../../../labs/gradient-descent-lab/assets/js/app.js" defer></script>
 </body>
 </html>

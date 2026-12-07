@@ -7,8 +7,11 @@ import course from '../course.json'
 
 const base = `/courses/${course.id}/`
 
-const lessonItems = (locale: 'fa' | 'en') => course.lessons.map((l) => ({
-  text: locale === 'fa' ? l.title.fa : l.title.en,
+const faNum = (n: number) =>
+  String(n).replace(/\d/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)])
+
+const lessonItems = (locale: 'fa' | 'en') => course.lessons.map((l, index) => ({
+  text: (locale === 'fa' ? `${faNum(index + 1)}. ${l.title.fa}` : `${index + 1}. ${l.title.en}`),
   link: (locale === 'fa' ? '/' : '/en/') + l.file.replace(/\.md$/, '.html')
 }))
 
